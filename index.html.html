@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Dosis según Función Renal</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--ink:#1e293b;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0;--green:#047857;--greenbg:#ecfdf5;--amber:#92400e;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--purple:#7e22ce;--purplebg:#faf5ff;}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}.wrap{max-width:1000px;margin:auto;padding:22px 16px 60px}h1{font-size:26px;margin:0 0 6px}.lead{margin:0;color:var(--muted)}.alert{background:var(--amberbg);border:1px solid #f59e0b;color:var(--amber);border-radius:10px;padding:12px;margin:18px 0;font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px 2px #0000000d}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{grid-template-columns:1fr}}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto;margin:18px 0 0}.tab{border:0;border-bottom:3px solid transparent;background:transparent;padding:12px 14px;cursor:pointer;color:var(--muted);font-weight:600}.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:white;border-radius:8px 8px 0 0}.hidden{display:none}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:780px){.results{grid-template-columns:1fr}}.result{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}.result strong{font-size:28px;display:block}.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;border:1px solid}.normal{background:#ecfdf5;color:#047857;border-color:#86efac}.mild{background:#f7fee7;color:#4d7c0f;border-color:#bef264}.moderate{background:#fef9c3;color:#a16207;border-color:#fde047}.severe{background:#fff7ed;color:#c2410c;border-color:#fdba74}.terminal{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:12px;border-radius:10px;font-size:14px}.search{margin:12px 0}.list{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px}.item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid var(--line);padding:12px;cursor:pointer}.item:hover{background:#f8fafc}.tag{font-size:11px;color:var(--muted)}.tdm{font-size:10px;color:var(--purple);background:var(--purplebg);padding:2px 6px;border-radius:999px;margin-left:6px}.dose-main{border-radius:10px;padding:14px;margin:12px 0}.ok{background:var(--greenbg);border:1px solid #86efac;color:var(--green)}.bad{background:var(--redbg);border:1px solid #fca5a5;color:var(--red)}.dose-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:650px){.dose-grid{grid-template-columns:1fr}}.dose-box{border:1px solid var(--line);border-radius:8px;padding:10px;background:#f8fafc}.dose-box.active{border-color:#93c5fd;background:#eff6ff}.small{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}.btn{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}.btn-light{background:white;color:var(--blue);border:1px solid #bfdbfe}.brand{margin-top:8px;color:#475569;font-size:13px}.checkrow{display:flex;align-items:center;gap:8px;margin-top:10px}.checkrow input{width:auto}.copy{font-size:12px;color:#64748b;margin-top:8px}.warn{color:#b45309}.formula{font-family:ui-monospace,Consolas,monospace;background:#f1f5f9;border:1px solid #e2e8f0;padding:8px;border-radius:8px;overflow:auto;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Calculadora de Dosis según Función Renal</h1>
+    <p class="lead">Calcula función renal y dosis orientativa de antibióticos en adultos.</p>
+    <p class="brand"><strong>Dr. Miguel Soria</strong> · Herramienta docente</p>
+  </header>
+
+  <div class="alert"><strong>Advertencia:</strong> herramienta educativa. No sustituye criterio clínico, ficha técnica ni guías actualizadas. No usar como única fuente en pediatría, embarazo, obesidad extrema, IRA inestable, pacientes críticos o fármacos que requieren TDM sin niveles séricos.</div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="renal">Función renal</button>
+    <button class="tab" data-tab="atb">Antibióticos</button>
+    <button class="tab" data-tab="manual">Ajuste general</button>
+  </nav>
+
+  <section id="renal" class="card tabpanel">
+    <h2>Datos del paciente</h2>
+    <div class="grid">
+      <div><label>Edad (años)</label><input id="age" type="number" min="1" placeholder="Ej. 65"></div>
+      <div><label>Peso (kg)</label><input id="weight" type="number" min="1" step="0.1" placeholder="Ej. 70"></div>
+      <div><label>Sexo</label><select id="sex"><option value="M">Masculino</option><option value="F">Femenino</option></select></div>
+      <div><label>Creatinina (mg/dL)</label><input id="scr" type="number" min="0.1" step="0.01" placeholder="Ej. 1.1"></div>
+    </div>
+    <label class="checkrow"><input id="dialysis" type="checkbox"> Paciente en hemodiálisis</label>
+    <div class="actions"><button class="btn" onclick="calculateAll()">Calcular</button><button class="btn btn-light" onclick="clearAll()">Limpiar</button></div>
+    <p id="missing" class="small">Completa edad, peso y creatinina para ver resultados.</p>
+    <div id="renalResults" class="hidden">
+      <div class="results" style="margin-top:14px">
+        <div class="result"><span class="small">Cockcroft-Gault</span><strong id="cgVal">-</strong><span class="small">ml/min</span><br><span id="cgClass" class="pill"></span></div>
+        <div class="result"><span class="small">CKD-EPI 2021</span><strong id="ckdVal">-</strong><span class="small">ml/min/1.73m²</span><br><span id="ckdClass" class="pill"></span></div>
+        <div class="result"><span class="small">MDRD</span><strong id="mdrdVal">-</strong><span class="small">ml/min/1.73m²</span><br><span id="mdrdClass" class="pill"></span></div>
+      </div>
+      <p id="catBox" class="info"></p>
+      <div class="formula">Cockcroft-Gault = ((140 - edad) × peso) / (72 × creatinina). En mujeres × 0.85.</div>
+    </div>
+  </section>
+
+  <section id="atb" class="card tabpanel hidden">
+    <h2>Antibióticos</h2>
+    <p id="patientInfo" class="info">Primero ingresa edad, peso y creatinina en la pestaña Función renal.</p>
+    <input id="query" class="search" placeholder="Buscar antibiótico..." oninput="renderList()">
+    <div id="list" class="list"></div>
+    <div id="selectedBox"></div>
+  </section>
+
+  <section id="manual" class="card tabpanel hidden">
+    <h2>Ajuste general para fármacos no listados</h2>
+    <p class="small">Orientativo. Cada medicamento tiene farmacocinética propia.</p>
+    <label>Dosis estándar</label><input id="manualDose" placeholder="Ej. 500 mg cada 8h" oninput="renderManual()">
+    <div id="manualGrid" class="dose-grid" style="margin-top:12px"></div>
+  </section>
+
+  <p class="footer">Fórmulas: Cockcroft-Gault, CKD-EPI 2021 sin factor racial, MDRD 4 variables sin factor racial. © 2026 Miguel Soria.</p>
+</div>
+<script>
+function d(value, unit, type, intervalH, opts = {}) { return { value, unit, type, intervalH, ...opts }; }
+const ANTIBIOTICS = [
+{name:'Penicilina G',clase:'Penicilina',doses:{normal:d(3,'millones UI','fixed',4),moderate:d(3,'millones UI','fixed',6),severe:d(3,'millones UI','fixed',8),endStage:d(2,'millones UI','fixed',12),dialysis:d(2,'millones UI','fixed',12,{note:'Administrar dosis extra después de la diálisis'})}},
+{name:'Ampicilina',clase:'Penicilina',doses:{normal:d(1000,'mg','fixed',6),moderate:d(1000,'mg','fixed',8),severe:d(1000,'mg','fixed',12),endStage:d(1000,'mg','fixed',24),dialysis:d(1000,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Amoxicilina/Ác. clavulánico',clase:'Penicilina',doses:{normal:d(875,'mg','fixed',12),moderate:d(500,'mg','fixed',12),severe:d(500,'mg','fixed',24),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Piperacilina/Tazobactam',clase:'Penicilina',doses:{normal:d(4500,'mg','fixed',6),moderate:d(3375,'mg','fixed',8),severe:d(2250,'mg','fixed',8),endStage:d(2250,'mg','fixed',12),dialysis:d(2250,'mg','fixed',12,{note:'+ dosis extra post-diálisis'})}},
+{name:'Cefazolina',clase:'Cefalosporina',doses:{normal:d(1000,'mg','fixed',8),moderate:d(1000,'mg','fixed',12),severe:d(1000,'mg','fixed',24),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Cefuroxima',clase:'Cefalosporina',doses:{normal:d(1500,'mg','fixed',8),moderate:d(750,'mg','fixed',12),severe:d(750,'mg','fixed',24),endStage:d(750,'mg','fixed',24),dialysis:d(750,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Ceftriaxona',clase:'Cefalosporina',doses:{normal:d(2000,'mg','fixed',24,{note:'Sin ajuste renal necesario'}),moderate:d(2000,'mg','fixed',24,{note:'Sin ajuste renal necesario'}),severe:d(2000,'mg','fixed',24,{note:'Sin ajuste renal necesario'}),endStage:d(2000,'mg','fixed',24,{note:'Considerar máx. 2 g/día si hay falla hepática concomitante'}),dialysis:d(2000,'mg','fixed',24,{note:'Sin ajuste necesario'})}},
+{name:'Cefotaxima',clase:'Cefalosporina',doses:{normal:d(2000,'mg','fixed',8),moderate:d(1000,'mg','fixed',12),severe:d(1000,'mg','fixed',24),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Ceftazidima',clase:'Cefalosporina',doses:{normal:d(2000,'mg','fixed',8),moderate:d(2000,'mg','fixed',12),severe:d(1000,'mg','fixed',24),endStage:d(500,'mg','fixed',48),dialysis:d(500,'mg','fixed',48,{note:'+ dosis post-diálisis'})}},
+{name:'Cefepima',clase:'Cefalosporina',doses:{normal:d(2000,'mg','fixed',8),moderate:d(2000,'mg','fixed',12),severe:d(1000,'mg','fixed',24),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Meropenem',clase:'Carbapenem',doses:{normal:d(1000,'mg','fixed',8),moderate:d(1000,'mg','fixed',12),severe:d(500,'mg','fixed',12),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Imipenem/Cilastatina',clase:'Carbapenem',doses:{normal:d(500,'mg','fixed',6),moderate:d(500,'mg','fixed',8),severe:d(250,'mg','fixed',12),endStage:d(null,'mg','fixed',null,{note:'Evitar: alto riesgo de neurotoxicidad'}),dialysis:d(null,'mg','fixed',null,{note:'Usar con extrema precaución'})}},
+{name:'Ertapenem',clase:'Carbapenem',doses:{normal:d(1000,'mg','fixed',24),moderate:d(1000,'mg','fixed',24),severe:d(500,'mg','fixed',24),endStage:d(500,'mg','fixed',24),dialysis:d(500,'mg','fixed',24,{note:'Administrar después de diálisis si coincide'})}},
+{name:'Aztreonam',clase:'Monobactámico',doses:{normal:d(2000,'mg','fixed',8),moderate:d(1000,'mg','fixed',8),severe:d(500,'mg','fixed',8),endStage:d(500,'mg','fixed',8),dialysis:d(500,'mg','fixed',8,{note:'+ dosis post-diálisis'})}},
+{name:'Gentamicina',clase:'Aminoglucósido',tdm:true,doses:{normal:d(6,'mg','perKg',24,{note:'Ajustar según niveles'}),moderate:d(6,'mg','perKg',36),severe:d(5,'mg','perKg',48,{note:'Monitorizar niveles'}),endStage:d(4,'mg','perKg',48,{note:'Monitorizar estrictamente'}),dialysis:d(4,'mg','perKg',48,{note:'Post-diálisis ajustada a niveles'})}},
+{name:'Amikacina',clase:'Aminoglucósido',tdm:true,doses:{normal:d(15,'mg','perKg',24,{note:'Ajustar según niveles'}),moderate:d(15,'mg','perKg',36),severe:d(12,'mg','perKg',48,{note:'Monitorizar niveles'}),endStage:d(7.5,'mg','perKg',48,{note:'Monitorizar estrictamente'}),dialysis:d(7.5,'mg','perKg',48,{note:'Post-diálisis, ajustar a niveles'})}},
+{name:'Vancomicina',clase:'Glucopéptido',tdm:true,doses:{normal:d(15,'mg','perKg',8,{note:'Considerar carga 25-30 mg/kg'}),moderate:d(15,'mg','perKg',12),severe:d(15,'mg','perKg',24),endStage:d(15,'mg','perKg',48,{note:'Redosificar según niveles'}),dialysis:d(null,'mg','fixed',null,{note:'Determinar por niveles séricos; no usar intervalo fijo'})}},
+{name:'Ciprofloxacino',clase:'Fluoroquinolona',doses:{normal:d(400,'mg','fixed',12),moderate:d(400,'mg','fixed',12),severe:d(400,'mg','fixed',24),endStage:d(200,'mg','fixed',24),dialysis:d(200,'mg','fixed',24,{note:'+ dosis post-diálisis'})}},
+{name:'Levofloxacino',clase:'Fluoroquinolona',doses:{normal:d(750,'mg','fixed',24),moderate:d(750,'mg','fixed',48,{note:'Dosis de carga inicial 750 mg'}),severe:d(500,'mg','fixed',48),endStage:d(500,'mg','fixed',48),dialysis:d(500,'mg','fixed',48,{note:'+ dosis post-diálisis'})}},
+{name:'Moxifloxacino',clase:'Fluoroquinolona',doses:{normal:d(400,'mg','fixed',24,{note:'Sin ajuste renal'}),moderate:d(400,'mg','fixed',24,{note:'Sin ajuste renal'}),severe:d(400,'mg','fixed',24,{note:'Sin ajuste renal'}),endStage:d(400,'mg','fixed',24,{note:'Sin ajuste renal'}),dialysis:d(400,'mg','fixed',24,{note:'Sin ajuste renal'})}},
+{name:'Trimetoprim/Sulfametoxazol',clase:'Sulfonamida',doses:{normal:d(160,'mg TMP','fixed',12),moderate:d(80,'mg TMP','fixed',12,{caution:true}),severe:d(null,'mg','fixed',null,{note:'Evitar o usar con extrema precaución'}),endStage:d(null,'mg','fixed',null,{note:'Evitar'}),dialysis:d(null,'mg','fixed',null,{note:'Evitar; ajustar con niveles si imprescindible'})}},
+{name:'Metronidazol',clase:'Nitroimidazol',doses:{normal:d(500,'mg','fixed',8),moderate:d(500,'mg','fixed',8),severe:d(500,'mg','fixed',8,{note:'Sin ajuste necesario'}),endStage:d(375,'mg','fixed',8,{note:'Considerar reducir por metabolitos'}),dialysis:d(500,'mg','fixed',8,{note:'Considerar dosis post-diálisis'})}},
+{name:'Clindamicina',clase:'Lincosamida',doses:{normal:d(600,'mg','fixed',8,{note:'Sin ajuste renal'}),moderate:d(600,'mg','fixed',8,{note:'Sin ajuste renal'}),severe:d(600,'mg','fixed',8,{note:'Sin ajuste renal'}),endStage:d(600,'mg','fixed',8,{note:'Sin ajuste renal'}),dialysis:d(600,'mg','fixed',8,{note:'Sin ajuste renal'})}},
+{name:'Azitromicina',clase:'Macrólido',doses:{normal:d(500,'mg','fixed',24,{note:'Sin ajuste renal'}),moderate:d(500,'mg','fixed',24,{note:'Sin ajuste renal'}),severe:d(500,'mg','fixed',24,{note:'Sin ajuste renal'}),endStage:d(500,'mg','fixed',24,{note:'Sin ajuste renal'}),dialysis:d(500,'mg','fixed',24,{note:'Sin ajuste renal'})}},
+{name:'Claritromicina',clase:'Macrólido',doses:{normal:d(500,'mg','fixed',12),moderate:d(500,'mg','fixed',12),severe:d(250,'mg','fixed',12,{note:'Reducir 50%'}),endStage:d(250,'mg','fixed',12),dialysis:d(250,'mg','fixed',12,{note:'+ dosis post-diálisis'})}},
+{name:'Doxiciclina',clase:'Tetraciclina',doses:{normal:d(100,'mg','fixed',12,{note:'Sin ajuste renal'}),moderate:d(100,'mg','fixed',12,{note:'Sin ajuste renal'}),severe:d(100,'mg','fixed',12,{note:'Sin ajuste renal'}),endStage:d(100,'mg','fixed',12,{note:'Sin ajuste renal'}),dialysis:d(100,'mg','fixed',12,{note:'Sin ajuste renal'})}},
+{name:'Linezolid',clase:'Oxazolidinona',doses:{normal:d(600,'mg','fixed',12,{note:'Sin ajuste renal'}),moderate:d(600,'mg','fixed',12,{note:'Sin ajuste renal'}),severe:d(600,'mg','fixed',12,{note:'Sin ajuste renal'}),endStage:d(600,'mg','fixed',12,{note:'Sin ajuste renal'}),dialysis:d(600,'mg','fixed',12,{note:'Administrar después de diálisis'})}},
+{name:'Daptomicina',clase:'Lipopéptido',doses:{normal:d(5,'mg','perKg',24),moderate:d(5,'mg','perKg',24),severe:d(5,'mg','perKg',48),endStage:d(5,'mg','perKg',48),dialysis:d(5,'mg','perKg',48,{note:'Administrar después de diálisis'})}},
+{name:'Nitrofurantoína',clase:'Nitrofurano',doses:{normal:d(100,'mg','fixed',12),moderate:d(100,'mg','fixed',12,{caution:true,note:'Usar con precaución'}),severe:d(null,'mg','fixed',null,{note:'Contraindicado'}),endStage:d(null,'mg','fixed',null,{note:'Contraindicado'}),dialysis:d(null,'mg','fixed',null,{note:'Contraindicado'})}},
+{name:'Fosfomicina trometamol',clase:'Fosfónico',doses:{normal:d(3000,'mg','fixed',null,{singleDose:true}),moderate:d(3000,'mg','fixed',null,{singleDose:true,caution:true,note:'Eficacia puede ser menor'}),severe:d(null,'mg','fixed',null,{note:'Uso con precaución, evidencia limitada'}),endStage:d(null,'mg','fixed',null,{note:'No recomendado'}),dialysis:d(null,'mg','fixed',null,{note:'No recomendado'})}}
+];
+const CATEGORY_LABELS={normal:'Normal (ClCr ≥ 50)',moderate:'Moderado (ClCr 30-49)',severe:'Severo (ClCr 10-29)',endStage:'Terminal (ClCr < 10)',dialysis:'Diálisis (HD)'};
+let state={cg:null,ckd:null,mdrd:null,cat:null,valid:false,selected:null,weight:null};
+function round1(n){return Math.round(n*10)/10} function roundClinical(v){if(v>=1000)return Math.round(v/50)*50;if(v>=100)return Math.round(v/25)*25;if(v>=10)return Math.round(v/5)*5;return Math.round(v*10)/10}
+function cockcroftGault(age,weight,scr,sex){let r=((140-age)*weight)/(72*scr); if(sex==='F')r*=0.85; return r}
+function ckdEpi2021(age,scr,sex){const k=sex==='F'?0.7:0.9; const a=sex==='F'?-0.241:-0.302; let r=142*Math.pow(Math.min(scr/k,1),a)*Math.pow(Math.max(scr/k,1),-1.2)*Math.pow(0.9938,age); if(sex==='F')r*=1.012; return r}
+function mdrd(age,scr,sex){let r=175*Math.pow(scr,-1.154)*Math.pow(age,-0.203); if(sex==='F')r*=0.742; return r}
+function classify(v){if(v>=90)return ['Normal','normal']; if(v>=60)return ['Levemente disminuida','mild']; if(v>=45)return ['Leve-moderada','moderate']; if(v>=30)return ['Moderada-severa','severe']; if(v>=15)return ['Severa','terminal']; return ['Falla renal terminal','terminal']}
+function doseCategory(v){if(v>=50)return 'normal'; if(v>=30)return 'moderate'; if(v>=10)return 'severe'; return 'endStage'}
+function setPill(id,v){const [txt,cls]=classify(v); const el=document.getElementById(id); el.textContent=txt; el.className='pill '+cls}
+function calculateAll(){const age=parseFloat(ageEl.value), weight=parseFloat(weightEl.value), scr=parseFloat(scrEl.value), sex=sexEl.value; const valid=age>0&&weight>0&&scr>0; state.valid=valid; state.weight=weight; if(!valid){renalResults.classList.add('hidden'); missing.style.display='block'; patientInfo.textContent='Primero ingresa edad, peso y creatinina en la pestaña Función renal.'; return} state.cg=cockcroftGault(age,weight,scr,sex); state.ckd=ckdEpi2021(age,scr,sex); state.mdrd=mdrd(age,scr,sex); state.cat=dialysisEl.checked?'dialysis':doseCategory(state.cg); cgVal.textContent=round1(state.cg); ckdVal.textContent=round1(state.ckd); mdrdVal.textContent=round1(state.mdrd); setPill('cgClass',state.cg); setPill('ckdClass',state.ckd); setPill('mdrdClass',state.mdrd); catBox.innerHTML='Categoría usada para ajuste de dosis según Cockcroft-Gault: <strong>'+CATEGORY_LABELS[state.cat]+'</strong>.'; renalResults.classList.remove('hidden'); missing.style.display='none'; patientInfo.innerHTML='Paciente: '+weight+' kg · Categoría: <strong>'+CATEGORY_LABELS[state.cat]+'</strong> · ClCr '+round1(state.cg)+' ml/min'; if(state.selected) renderSelected(state.selected); renderManual()}
+function computeDose(doseObj,weight){if(!doseObj||doseObj.value==null)return {exact:null,note:doseObj?doseObj.note:'No disponible'}; const val=doseObj.type==='perKg'?roundClinical(doseObj.value*weight):doseObj.value; const freq=doseObj.singleDose?'en dosis única':'cada '+doseObj.intervalH+'h'; const calc=doseObj.type==='perKg'?' ('+doseObj.value+' '+doseObj.unit+'/kg × '+weight+' kg)':''; return {exact:val+' '+doseObj.unit+' '+freq, calc, note:doseObj.note, caution:doseObj.caution}}
+function renderList(){const q=queryEl.value.toLowerCase(); const data=ANTIBIOTICS.filter(a=>a.name.toLowerCase().includes(q)||a.clase.toLowerCase().includes(q)); list.innerHTML=data.map((a,i)=>'<button class="item" onclick="selectAtb(\''+a.name.replace(/'/g,"\\'")+'\')"><span>'+a.name+(a.tdm?'<span class="tdm">TDM</span>':'')+'</span><span class="tag">'+a.clase+'</span></button>').join('') || '<p class="small" style="padding:12px">Sin resultados.</p>'}
+function selectAtb(name){state.selected=ANTIBIOTICS.find(a=>a.name===name); renderSelected(state.selected)}
+function renderSelected(a){const box=selectedBox; const cat=state.valid?state.cat:'normal'; const weight=state.weight||70; const main=computeDose(a.doses[cat],weight); let html='<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px"><div><h3>'+a.name+(a.tdm?'<span class="tdm">TDM</span>':'')+'</h3><p class="small">'+a.clase+'</p></div><button class="btn btn-light" onclick="selectedBox.innerHTML=\'\';state.selected=null">Cambiar</button></div>'; html+='<div class="dose-main '+(main.exact?'ok':'bad')+'"><div class="small">Dosis para este paciente · '+CATEGORY_LABELS[cat]+'</div>'+(main.exact?'<strong style="font-size:20px">'+main.exact+'</strong>'+(main.calc?'<div class="small">'+main.calc+'</div>':''):'<strong>'+main.note+'</strong>')+(main.exact&&main.note?'<div class="small warn">⚠ '+main.note+'</div>':'')+(a.tdm?'<div class="small">⚗ Requiere monitoreo de niveles séricos.</div>':'')+'</div>'; html+='<div class="dose-grid">'; ['normal','moderate','severe','endStage','dialysis'].forEach(k=>{const c=computeDose(a.doses[k],weight); html+='<div class="dose-box '+(k===cat?'active':'')+'"><div class="small">'+CATEGORY_LABELS[k]+'</div>'+(c.exact?'<strong>'+c.exact+'</strong>':'<strong class="bad" style="background:transparent;border:0">'+c.note+'</strong>')+(c.exact&&c.note?'<div class="small">'+c.note+'</div>':'')+'</div>'}); html+='</div>'; if(!state.valid) html+='<p class="small">Mostrando ejemplo con peso de 70 kg. Ingresa datos del paciente para dosis exacta.</p>'; html+='</div>'; box.innerHTML=html}
+function renderManual(){const dose=manualDose.value||''; const rows=[['Normal (ClCr ≥ 50)','100% de dosis estándar','normal'],['Moderado (ClCr 30-49)','50-75% de dosis o alargar intervalo','moderate'],['Severo (ClCr 10-29)','25-50% de dosis o alargar más intervalo','severe'],['Terminal (ClCr < 10)','10-25% de dosis; considerar niveles séricos','endStage'],['Diálisis (HD)','Dosis suplementaria post-diálisis si es dializable','dialysis']]; manualGrid.innerHTML=rows.map(r=>'<div class="dose-box '+(state.cat===r[2]?'active':'')+'"><div class="small">'+r[0]+'</div><strong>'+(dose?dose+' → ':'')+r[1]+'</strong></div>').join('')}
+function clearAll(){['age','weight','scr','query','manualDose'].forEach(id=>document.getElementById(id).value=''); sexEl.value='M'; dialysisEl.checked=false; state={cg:null,ckd:null,mdrd:null,cat:null,valid:false,selected:null,weight:null}; renalResults.classList.add('hidden'); missing.style.display='block'; selectedBox.innerHTML=''; patientInfo.textContent='Primero ingresa edad, peso y creatinina en la pestaña Función renal.'; renderList(); renderManual()}
+const ageEl=document.getElementById('age'),weightEl=document.getElementById('weight'),scrEl=document.getElementById('scr'),sexEl=document.getElementById('sex'),dialysisEl=document.getElementById('dialysis'),queryEl=document.getElementById('query');
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tabpanel').forEach(p=>p.classList.add('hidden')); document.getElementById(btn.dataset.tab).classList.remove('hidden')}));
+[ageEl,weightEl,scrEl,sexEl,dialysisEl].forEach(el=>el.addEventListener('input',calculateAll)); renderList(); renderManual();
+</script>
+</body>
+</html>
